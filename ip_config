@@ -1,0 +1,46 @@
+ip config pi server
+--------------------
+
+
+
+(pi is headless, ip config is not done, avec raspbian graphique, first pas en headless pour bien config
+le password ssh comme le pi imager ne fonctionnais pas bien sur les password)
+
+-connect pi to laptop via eth
+	-nmap -sN 169.254.0.0/16 to get pi apipa adress (can take a really long time)
+		-ssh dans headless via apipa ssh user@apipaaddress
+			-prendre adresse MAC de la carte wifi
+	-aller sur le routeur, faire une réservation dans la plage pour allouer une ip toujours pareil à la carte wifi du pi
+
+-connect to wifi using nmcli (depuis ssh en apipa sur le pi)
+	-nmcli device wifi list
+		nmcli device wifi connect <nom de réseau>
+
+-enable autoconnect to wifi using nmcli
+	-nmcli connection show <nom connection wifi> | grep autoconnect
+		-nmcli connection modify <nom connection wifi> connection.autoconnect yes
+			-vérifier avec la commande d'avant.
+
+-changer port ssh pour 234 par exemple
+
+-configuration routeur / box
+	-aller sur la page web de son routeur
+		-ouvrir un port (234 par ex)
+			-sur un box sfr:
+				-réseau
+					-param avancés
+						-déclenchement de ports
+							-port de début et fin (partout): 234, protocole: les deux
+								-appliquer
+						-transfert de ports
+							-service: ssh
+								- port de départ: 22, port de fin 234, protocole: les deux.
+									-ip locale: ip réservée du dhcp pour le pi
+							(-si ça fonctionne pas de ssh sur le pi via ip public refaire cette config
+							sur le routeur, c'était fucky pour moi, parfois ça fonctionnais plus sans que je
+							fasse rien)
+	-ensuite ssh <user>@<ip public de mon routeur> -p 234
+		-normalement connecté en ssh sur le pi
+
+
+-sinon je connecte le pi directement au routeur via eth et je scan le 192.168.0.0/24 ?
