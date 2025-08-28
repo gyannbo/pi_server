@@ -7,7 +7,9 @@ ip config pi server
 le password ssh comme le pi imager ne fonctionnais pas bien sur les password)
 
 -connect pi to laptop via eth
-	-nmap -sN 169.254.0.0/16 to get pi apipa adress (can take a really long time)
+	// EDIT, faire nmap -sn pas -sN, beaucoup plus rapide
+	// -sN est un port scan, -sn est un ip scan
+	-nmap -sn 169.254.0.0/16 to get pi apipa adress (can take a really long time)
 		-ssh dans headless via apipa ssh user@apipaaddress
 			-prendre adresse MAC de la carte wifi
 	-aller sur le routeur, faire une réservation dans la plage pour allouer une ip toujours pareil à la carte wifi du pi

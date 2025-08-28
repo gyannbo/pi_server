@@ -1,0 +1,32 @@
+set up git server
+--------------------
+
+
+-ssh into the pi
+	-sudo adduser git
+	-su -l git
+	-mkdir .ssh && chmod 700 .ssh
+	-touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys
+		-mettre la clé pub (ssh-keygen) dans le authorized key, ou faire avec ssh-keygen
+			-créer un repo dans le home du user git:
+				-mkdir example
+				-cd example
+				-git init --bare
+					-ensuite sur la machine distante:
+						-mkdir monproject
+						-cd monproject
+						-git init
+						-touch test
+						-git add test
+						-git commit -m 'première validation'
+						// EDIT, içi j'ai du créer un fichier .ssh/config et mettre dedans Host ipservergit <une ligne plus bas> port <port number du NAT> pour que ça fonctionne
+						-git remote add origin git@gitserveur:/opt/git/projet.git
+						-git push origin master	
+
+-test clone / pull
+	-le clone fonctionne mais pour faire le pull j'ai du:
+		-git pull origin master
+		-git me dit :
+			-git pull <remote> <branch>
+			-git branch --set-upstream-to=origin/<branch> master
+
